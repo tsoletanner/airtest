@@ -1,4 +1,5 @@
 <resources>
+    <string name="app_name">AirTest</string>
     <string name="waiting_for_connection">Waiting for AirPlay connection…</string>
     <string name="connected_to">Connected to %1$s</string>
     <string name="server_starting">Starting AirPlay server…</string>

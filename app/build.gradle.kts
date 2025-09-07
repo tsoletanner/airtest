@@ -82,7 +82,7 @@ dependencies {
     implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.16.1")
 
     // Optional: WebRTC if you want to support that protocol too
-    implementation("org.webrtc:google-webrtc:1.0.32006")
+    // implementation("org.webrtc:google-webrtc:1.0.32006") // Version doesn't exist - commented out
 
     // Testing
     testImplementation("junit:junit:4.13.2")

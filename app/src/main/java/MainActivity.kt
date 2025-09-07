@@ -1,3 +1,5 @@
+package com.thermasol.airtest
+
 import android.content.Intent
 import android.os.Bundle
 import android.view.SurfaceView

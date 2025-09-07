@@ -1,15 +1,18 @@
+package com.thermasol.airtest
+
 import android.content.Context
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
+import android.provider.Settings
 import android.util.Log
-import androidx.core.content.ContextCompat.getSystemService
+import java.security.MessageDigest
 
-class BonjourService {
+class BonjourService(private val context: Context) {
     private lateinit var nsdManager: NsdManager
     private lateinit var serviceInfo: NsdServiceInfo
 
     fun advertiseAirPlay(deviceName: String, port: Int) {
-        nsdManager = getSystemService(Context.NSD_SERVICE) as NsdManager
+        nsdManager = context.getSystemService(Context.NSD_SERVICE) as NsdManager
 
         serviceInfo = NsdServiceInfo().apply {
             serviceName = deviceName
@@ -42,5 +45,12 @@ class BonjourService {
         override fun onServiceUnregistered(serviceInfo: NsdServiceInfo) {
             Log.d("Bonjour", "Service unregistered")
         }
+    }
+
+    private fun getDeviceId(): String {
+        val androidId = Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID)
+        val digest = MessageDigest.getInstance("SHA-1")
+        val hash = digest.digest(androidId.toByteArray())
+        return hash.joinToString("") { "%02x".format(it) }.take(12)
     }
 }
